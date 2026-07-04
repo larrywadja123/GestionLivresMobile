@@ -1,0 +1,70 @@
+<ScrollView>
+  <StackLayout padding="20">
+
+    <Label
+      text="Détail du livre"
+      fontSize="24"
+      fontWeight="bold"
+      marginBottom="16">
+    </Label>
+
+    <Label
+      *ngIf="loading"
+      text="Chargement du livre..."
+      marginBottom="12">
+    </Label>
+
+    <Label
+      *ngIf="error"
+      [text]="error"
+      color="red"
+      marginBottom="12">
+    </Label>
+
+    <StackLayout
+      *ngIf="!loading && book">
+
+      <Label
+        [text]="'Titre : ' + book.title"
+        fontSize="20"
+        fontWeight="bold">
+      </Label>
+
+      <Label
+        [text]="'Auteur : ' + book.author">
+      </Label>
+
+      <Label
+        [text]="'Année : ' + book.year">
+      </Label>
+
+      <Label
+        [text]="'Statut : ' + book.status">
+      </Label>
+
+      <Label
+        [text]="'Commentaire : ' + (book.comment || 'Aucun')">
+      </Label>
+
+      <Button
+        text="Modifier"
+        marginTop="20"
+        (tap)="edit()">
+      </Button>
+
+      <Button
+        text="Supprimer"
+        marginTop="10"
+        (tap)="deleteBook()">
+      </Button>
+
+    </StackLayout>
+
+    <Button
+      text="Retour à la liste"
+      marginTop="20"
+      (tap)="back()">
+    </Button>
+
+  </StackLayout>
+</ScrollView>

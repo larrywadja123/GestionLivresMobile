@@ -1,0 +1,26 @@
+<StackLayout padding="20">
+
+    <Label
+        text="Connexion"
+        fontSize="24"
+        class="h2">
+    </Label>
+
+    <TextField
+        hint="Courriel"
+        [(ngModel)]="email">
+    </TextField>
+
+    <TextField
+        hint="Mot de passe"
+        secure="true"
+        [(ngModel)]="password">
+    </TextField>
+
+    <Button
+        [text]="loading ? 'Connexion...' : 'Se connecter'"
+        [isEnabled]="!loading"
+        (tap)="login()">
+    </Button>
+
+</StackLayout>

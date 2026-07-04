@@ -1,0 +1,63 @@
+<ScrollView>
+  <StackLayout padding="20">
+
+    <GridLayout columns="*, auto" marginBottom="16">
+      <Label
+        text="Mes livres"
+        fontSize="24"
+        fontWeight="bold">
+      </Label>
+
+      <Button
+        col="1"
+        text="Déconnexion"
+        (tap)="logout()">
+      </Button>
+    </GridLayout>
+
+    <Button
+      text="Ajouter un livre"
+      marginBottom="16"
+      (tap)="addBook()">
+    </Button>
+
+    <Label
+      *ngIf="loading"
+      text="Chargement des livres..."
+      marginBottom="12">
+    </Label>
+
+    <Label
+      *ngIf="error"
+      [text]="error"
+      color="#b00020"
+      marginBottom="12">
+    </Label>
+
+    <Label
+      *ngIf="!loading && !error && books.length === 0"
+      text="Aucun livre à afficher."
+      marginBottom="12">
+    </Label>
+
+    <StackLayout
+      *ngFor="let book of books"
+      padding="12"
+      marginBottom="10"
+      backgroundColor="#f1f3f4"
+      (tap)="openBook(book)">
+
+      <Label
+        [text]="book.title"
+        fontSize="18"
+        fontWeight="bold">
+      </Label>
+
+      <Label [text]="'Auteur : ' + book.author"></Label>
+      <Label [text]="'Année : ' + book.year"></Label>
+      <Label [text]="'Statut : ' + book.status"></Label>
+
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>

@@ -1,0 +1,68 @@
+<ScrollView>
+  <StackLayout padding="20">
+
+    <Label
+      text="Modifier le livre"
+      fontSize="24"
+      fontWeight="bold"
+      marginBottom="16">
+    </Label>
+
+    <Label
+      *ngIf="loading"
+      text="Chargement du livre..."
+      marginBottom="12">
+    </Label>
+
+    <Label
+      *ngIf="error"
+      [text]="error"
+      color="#b00020"
+      marginBottom="12">
+    </Label>
+
+    <StackLayout *ngIf="!loading && !error">
+
+      <TextField
+        hint="Titre"
+        [(ngModel)]="book.title">
+      </TextField>
+
+      <TextField
+        hint="Auteur"
+        [(ngModel)]="book.author">
+      </TextField>
+
+      <TextField
+        hint="Année"
+        keyboardType="number"
+        [(ngModel)]="book.year">
+      </TextField>
+
+      <TextField
+        hint="Statut"
+        [(ngModel)]="book.status">
+      </TextField>
+
+      <TextView
+        hint="Commentaire facultatif"
+        [(ngModel)]="book.comment">
+      </TextView>
+
+      <Button
+        [text]="saving ? 'Enregistrement...' : 'Modifier'"
+        [isEnabled]="!saving"
+        marginTop="16"
+        (tap)="save()">
+      </Button>
+
+    </StackLayout>
+
+    <Button
+      text="Annuler"
+      marginTop="8"
+      (tap)="cancel()">
+    </Button>
+
+  </StackLayout>
+</ScrollView>

@@ -1,0 +1,51 @@
+<ScrollView>
+  <StackLayout padding="20">
+
+    <Label
+      text="Ajouter un livre"
+      fontSize="24"
+      fontWeight="bold"
+      marginBottom="16">
+    </Label>
+
+    <TextField
+      hint="Titre"
+      [(ngModel)]="book.title">
+    </TextField>
+
+    <TextField
+      hint="Auteur"
+      [(ngModel)]="book.author">
+    </TextField>
+
+    <TextField
+      hint="Année"
+      keyboardType="number"
+      [(ngModel)]="book.year">
+    </TextField>
+
+    <TextField
+      hint="Statut"
+      [(ngModel)]="book.status">
+    </TextField>
+
+    <TextView
+      hint="Commentaire"
+      [(ngModel)]="book.comment">
+    </TextView>
+
+    <Button
+      [text]="saving ? 'Enregistrement...' : 'Ajouter'"
+      [isEnabled]="!saving"
+      marginTop="16"
+      (tap)="save()">
+    </Button>
+
+    <Button
+      text="Annuler"
+      marginTop="8"
+      (tap)="cancel()">
+    </Button>
+
+  </StackLayout>
+</ScrollView>
